@@ -1,0 +1,336 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+        <link rel="stylesheet" href="styles/style.css">
+        <link rel="stylesheet" href="styles/backicons.css">
+        <title>Document</title>
+    </head>
+    <body>
+    <header>
+        <div class="left">
+            <div class="logo">
+                <div class="img"></div>
+                <h3>AgriPredict</h3>
+            </div>
+            <div class="line"></div>
+            <div class="model">
+                <div class="img"></div>
+                <h4>K.N.N</h4>
+            </div>
+        </div>
+        <div class="right">
+    <div class="members-box">
+        <span class="material-symbols-outlined">group</span>
+        <p>KNN Team</p>
+
+        <div class="members-dropdown">
+            <h4>Project Team</h4>
+
+            <div class="member">
+                <span class="material-symbols-outlined">person</span>
+                <p>Member One</p>
+            </div>
+
+            <div class="member">
+                <span class="material-symbols-outlined">person</span>
+                <p>Member Two</p>
+            </div>
+
+            <div class="member">
+                <span class="material-symbols-outlined">person</span>
+                <p>Member Three</p>
+            </div>
+        </div>
+    </div>
+</div>
+    </header>
+
+    
+    <section>
+        <div class="nav-container">
+            <ul>
+                <li class="active_nav">
+                    <a href="">
+                        <div class="img"><img src="icons/corn (2).png" alt="knn-model"></div>
+                        <p>knn model</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="">
+                        <div class="img"><img src="icons/money-income.png" alt="rnn-model"></div>
+                        <p>rnn model</p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <div class="top-header">
+            <div class="left">
+                <h1>crop recommendation</h1>
+            </div>
+            <div class="right">
+                <button>submit</button>
+            </div>
+        </div>
+    </section>
+
+  
+<section class="visual-area">
+
+    
+<div class="main-content">
+
+    <div class="dashboard-layout">
+
+        <!-- LEFT SIDE -->
+        <div class="left-panel">
+
+            <div class="form-heading">
+                <h2>Soil & Climate Parameters</h2>
+                <p>Enter your environmental conditions to find the most suitable crop.</p>
+            </div>
+
+            <form id="cropForm">
+
+                <div class="input-grid">
+
+                    <div class="input">
+                        <label for="nitrogen" data-info="nitrogen">Nitrogen (N)</label>
+                        <input type="number" id="nitrogen" placeholder="e.g. 24" required>
+                    </div>
+
+                    <div class="input">
+                        <label for="phosphorus" data-info="phosphorus">Phosphorus (P)</label>
+                        <input type="number" id="phosphorus" placeholder="e.g. 24" required>
+                    </div>
+
+                    <div class="input">
+                        <label for="potassium" data-info="potassium">Potassium (K)</label>
+                        <input type="number" id="potassium" placeholder="e.g. 24" required>
+                    </div>
+
+                    <div class="input">
+                        <label for="temperature" data-info="temperature">Temperature</label>
+                        <input type="number" id="temperature" placeholder="e.g. 25" step="any" required>
+                    </div>
+
+                    <div class="input">
+                        <label for="humidity" data-info="humidity">Humidity</label>
+                        <input type="number" id="humidity" placeholder="e.g. 80" step="any" required>
+                    </div>
+
+                    <div class="input">
+                        <label for="soil-ph" data-info="ph">Soil pH</label>
+                        <input type="number" id="soil-ph" placeholder="e.g. 6.5" step="any" required>
+                    </div>
+
+                    <div class="input">
+                        <label for="rainfall" data-info="rainfall">Rainfall</label>
+                        <input type="number" id="rainfall" placeholder="e.g. 200" step="any" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="recommend-btn">
+                    <span>Recommend Crop</span>
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <!-- PARAMETER INFORMATION -->
+            <div class="info-panel" id="infoPanel">
+
+                <div class="info-icon">ⓘ</div>
+
+                <div>
+                    <h3>About your parameters</h3>
+                    <p>
+                        Click any parameter label above to learn what it
+                        means and how it affects crop suitability.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="right-panel">
+
+            <div class="result-heading">
+                <div>
+                    <h2>Recommendation Result</h2>
+                    <p>Your predicted crop will appear here.</p>
+                </div>
+
+                <span class="result-status">Awaiting input</span>
+            </div>
+
+            <div class="result-card" id="resultCard">
+
+                <div class="result-placeholder">
+
+                    
+
+                </div>
+
+                <!-- Mock result - replace when model is connected -->
+                <div class="mock-result">
+
+                    <div class="crop-image">
+                        <!-- <img src="icons/corn (2).png" alt="Corn"> -->
+                    </div>
+
+                    <span class="result-label">Suggested crop</span>
+
+                    <h1 id="cropName">Maize</h1>
+
+                    <div class="confidence">
+                        <div class="confidence-top">
+                            <span>Model confidence</span>
+                            <strong id="confidenceNum">96%</strong>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="result-description">
+                        <h4>Why this crop?</h4>
+                        <p>
+                            Based on the supplied soil nutrients
+                            and environmental conditions, maize
+                            is a potential suitable crop.
+                        </p>
+                    </div>
+
+                    <div class="result-footer">
+                        <span> <span class="green-dot"></span> Prediction preview</span>
+                        <span>KNN Model</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+    <div class="backIcons">
+
+        <!-- Top -->
+        <img src="icons/apple.png" class="one" alt="">
+        <img src="icons/citrus.png" class="two" alt="">
+        <img src="icons/pineapple-alt.png" class="three" alt="">
+        <img src="icons/strawberry.png" class="four" alt="">
+        <img src="icons/apple.png" class="five" alt="">
+        <img src="icons/citrus.png" class="six" alt="">
+
+        <!-- Upper middle -->
+        <img src="icons/pineapple-alt.png" class="seven" alt="">
+        <img src="icons/strawberry.png" class="eight" alt="">
+        <img src="icons/apple.png" class="nine" alt="">
+        <img src="icons/citrus.png" class="ten" alt="">
+        <img src="icons/pineapple-alt.png" class="eleven" alt="">
+        <img src="icons/strawberry.png" class="twelve" alt="">
+
+        <!-- Lower middle -->
+        <img src="icons/apple.png" class="thirteen" alt="">
+        <img src="icons/pineapple-alt.png" class="fourteen" alt="">
+        <img src="icons/strawberry.png" class="fifteen" alt="">
+        <img src="icons/citrus.png" class="sixteen" alt="">
+        <img src="icons/apple.png" class="seventeen" alt="">
+
+        <!-- Bottom -->
+        <img src="icons/citrus.png" class="eighteen" alt="">
+        <img src="icons/strawberry.png" class="nineteen" alt="">
+        <img src="icons/apple.png" class="twenty" alt="">
+        <img src="icons/pineapple-alt.png" class="twentyone" alt="">
+        <img src="icons/citrus.png" class="twentytwo" alt="">
+        <img src="icons/strawberry.png" class="twentythree" alt="">
+
+    </div>
+
+</section>
+
+    </body>
+    <script src="js/script.js"></script>
+    <script>
+
+   const cropForm = document.querySelector("#cropForm");
+
+cropForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const fieldData = {
+        nitrogen: Number(document.querySelector("#nitrogen").value),
+        phosphorus: Number(document.querySelector("#phosphorus").value),
+        potassium: Number(document.querySelector("#potassium").value),
+        temperature: Number(document.querySelector("#temperature").value),
+        humidity: Number(document.querySelector("#humidity").value),
+        ph: Number(document.querySelector("#soil-ph").value),
+        rainfall: Number(document.querySelector("#rainfall").value)
+    };
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(fieldData)
+        });
+
+        const data = await response.json();
+        console.log(data)
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Prediction failed");
+        }
+
+      document.querySelector("#cropName").textContent = data.crop;
+
+const confidence = data.accuracy;
+const confidenceBar = document.querySelector(".progress-fill");
+
+document.getElementById("confidenceNum").textContent =
+    confidence + "%";
+
+// Update bar width
+confidenceBar.style.width = confidence + "%";
+
+// Remove previous colour classes
+confidenceBar.classList.remove("low", "medium", "high");
+
+// Apply colour based on confidence
+if (confidence < 50) {
+    confidenceBar.classList.add("low");
+} else if (confidence <= 70) {
+    confidenceBar.classList.add("medium");
+} else {
+    confidenceBar.classList.add("high");
+}
+        document.querySelector(".result-status").textContent =
+            "Prediction complete";
+
+    } catch (error) {
+        console.error(error);
+        document.querySelector(".result-status").textContent =
+            "Prediction failed";
+    }
+});
+
+    </script>
+    </html>

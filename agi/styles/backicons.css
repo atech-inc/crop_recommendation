@@ -1,0 +1,148 @@
+
+.backIcons {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.backIcons img {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    opacity: 0.55;
+}
+
+/* Top section */
+.backIcons .one      { top: 12%; left: 12%; }
+.backIcons .two      { top: 18%; left: 24%; }
+.backIcons .three    { top: 10%; left: 38%; }
+.backIcons .four     { top: 20%; left: 52%; }
+.backIcons .five     { top: 12%; left: 68%; }
+.backIcons .six      { top: 22%; left: 82%; }
+
+/* Upper-middle section */
+.backIcons .seven    { top: 35%; left: 8%; }
+.backIcons .eight    { top: 42%; left: 20%; }
+.backIcons .nine     { top: 32%; left: 34%; }
+.backIcons .ten      { top: 45%; left: 48%; }
+.backIcons .eleven   { top: 36%; left: 64%; }
+.backIcons .twelve   { top: 43%; left: 85%; }
+
+/* Lower-middle section */
+.backIcons .thirteen { top: 58%; left: 14%; }
+.backIcons .fourteen { top: 65%; left: 30%; }
+.backIcons .fifteen  { top: 55%; left: 45%; }
+.backIcons .sixteen  { top: 68%; left: 60%; }
+.backIcons .seventeen{ top: 58%; left: 78%; }
+
+/* Bottom section */
+.backIcons .eighteen { top: 83%; left: 8%; }
+.backIcons .nineteen { top: 88%; left: 25%; }
+.backIcons .twenty   { top: 80%; left: 40%; }
+.backIcons .twentyone{ top: 89%; left: 55%; }
+.backIcons .twentytwo{ top: 82%; left: 72%; }
+.backIcons .twentythree{ top: 90%; left: 90%; }
+
+
+
+
+
+.visual-area {
+    position: relative;
+    width: 100%;
+    height: 70dvh;
+    overflow: hidden;
+}
+
+.main-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.backIcons {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+
+    /* Parent doesn't block other content */
+    pointer-events: none;
+}
+
+.backIcons img {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+
+    opacity: 0.35;
+    cursor: pointer;
+
+    /* IMPORTANT: Allow individual fruits to receive clicks */
+    pointer-events: auto;
+
+    transition:
+        opacity 0.3s ease,
+        filter 0.3s ease;
+
+    will-change: transform;
+}
+
+.backIcons img:hover {
+    opacity: 0.9;
+    filter: brightness(1.2);
+}
+
+/* Click animation */
+.backIcons img.pop {
+    animation: fruitPop 0.45s ease;
+}
+
+.backIcons img {
+    transition:
+        opacity 0.3s ease,
+        filter 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* Hover */
+.backIcons img:hover {
+    opacity: 1;
+    filter: brightness(0) saturate(100%)
+            invert(47%) sepia(24%) saturate(1050%)
+            hue-rotate(91deg) brightness(92%) contrast(90%);
+}
+
+/* Click */
+.backIcons img.pop {
+    animation: fruitPop 0.45s ease;
+    filter: brightness(0) saturate(100%)
+            invert(47%) sepia(24%) saturate(1050%)
+            hue-rotate(91deg) brightness(92%) contrast(90%);
+}
+
+
+@keyframes fruitPop {
+    0% {
+        scale: 1;
+    }
+
+    35% {
+        scale: 1.5;
+    }
+
+    65% {
+        scale: 0.8;
+    }
+
+    100% {
+        scale: 1;
+    }
+}
